@@ -48,14 +48,17 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
         ? DateTime(today.year, today.month + 1, 1)
         : DateTime(today.year, today.month, 1);
 
-    _cutoffInitialized = true;
-    selectedDate = month;
-    strMonthYear = Jiffy.parseFromDateTime(month).format(pattern: "MMMM yyyy");
-    _monthController.text = strMonthYear!;
-    map = {
-      "year": month.year.toString(),
-      "month": month.month.toString(),
-    };
+    setState(() {
+      _cutoffInitialized = true;
+      selectedDate = month;
+      strMonthYear =
+          Jiffy.parseFromDateTime(month).format(pattern: "MMMM yyyy");
+      _monthController.text = strMonthYear!;
+      map = {
+        "year": month.year.toString(),
+        "month": month.month.toString(),
+      };
+    });
     context.read<AttendanceBloc>().add(OnGetHistory(map));
     context.read<AttendanceBloc>().add(OnGetAttendanceSummary(map));
   }
@@ -188,6 +191,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
                                     });
                                   },
                                   decoration: TextFormDecoration.box(
+                                    hintText: 'Select month',
                                     prefixIcon: const Icon(
                                       Icons.calendar_month,
                                       color: AppColors.danger,

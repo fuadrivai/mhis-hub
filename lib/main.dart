@@ -10,6 +10,7 @@ import 'package:fl_mhis_hr/firebase_options.dart';
 import 'package:fl_mhis_hr/injector/injector.dart';
 import 'package:fl_mhis_hr/library/constant.dart';
 import 'package:fl_mhis_hr/router/routers.dart';
+import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -154,6 +155,9 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         routerConfig: RouteNavigation.router,
+        localizationsDelegates: const [
+          flutter_material.DefaultMaterialLocalizations.delegate,
+        ],
         theme: ThemeData(
           fontFamily: 'Lato',
           scaffoldBackgroundColor: const Color.fromARGB(255, 237, 237, 237),

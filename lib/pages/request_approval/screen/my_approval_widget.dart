@@ -144,19 +144,21 @@ class _MyApprovalWidgetState extends State<MyApprovalWidget>
         return AlertDialog(
           title: const Text('Filter by status'),
           contentPadding: const EdgeInsets.symmetric(vertical: 8),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: statuses.map((status) {
-              return RadioListTile<String>(
-                value: status,
-                groupValue: selectedStatus,
-                title: Text(status),
-                dense: true,
-                onChanged: (value) {
-                  Navigator.pop(dialogContext, value);
-                },
-              );
-            }).toList(),
+          content: RadioGroup<String>(
+            groupValue: selectedStatus,
+            onChanged: (value) {
+              Navigator.pop(dialogContext, value);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: statuses.map((status) {
+                return RadioListTile<String>(
+                  value: status,
+                  title: Text(status),
+                  dense: true,
+                );
+              }).toList(),
+            ),
           ),
         );
       },

@@ -4,10 +4,14 @@ import 'package:fl_mhis_hr/models/v2/attendance.dart';
 import 'package:fl_mhis_hr/models/v2/attendance_log.dart';
 import 'package:fl_mhis_hr/pages/attendance/bloc/attendance_bloc.dart';
 import 'package:fl_mhis_hr/pages/attendance/screen/attendance_history_screen.dart';
+// The month picker uses Flutter's Material localizations.
+// ignore: deprecated_member_use
+import 'package:material_ui/material_ui.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
 class RecordingAttendanceBloc extends AttendanceBloc {
   final events = <AttendanceEvent>[];
@@ -34,6 +38,9 @@ void main() {
       await tester.pumpWidget(BlocProvider<AttendanceBloc>.value(
         value: bloc,
         child: MaterialApp(
+          localizationsDelegates: const [
+            flutter_material.DefaultMaterialLocalizations.delegate,
+          ],
           home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
@@ -76,6 +83,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(bloc.events.whereType<OnGetHistory>(), hasLength(1));
       expect(bloc.events.whereType<OnGetAttendanceSummary>(), hasLength(1));
+      final monthField = tester.widget<TextFormField>(
+        find.byType(TextFormField),
+      );
+      expect(monthField.controller?.text, DateFormat('MMMM yyyy').format(date));
+      expect(find.text(DateFormat('MMMM yyyy').format(date)), findsOneWidget);
       expect(find.text('Today'), findsOneWidget);
       expect(find.text('Late clock-in'), findsOneWidget);
       await tester.ensureVisible(find.text('Show less'));
@@ -104,6 +116,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(bloc.events.whereType<OnGetHistory>().last.map['month'], '1');
       expect(bloc.events.whereType<OnGetAttendanceSummary>(), hasLength(2));
+      expect(find.text('January ${date.year}'), findsOneWidget);
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.text('Open attendance'), findsOneWidget);
