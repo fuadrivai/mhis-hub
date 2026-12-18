@@ -8,6 +8,7 @@ import 'package:fl_mhis_hr/pages/attendance/repository/attendance_api.dart';
 import 'package:fl_mhis_hr/widget/gradient_button_background.dart';
 import 'package:fl_mhis_hr/widget/themed_page.dart';
 import 'package:fl_mhis_hr/widget/widget.dart';
+import 'package:flutter/services.dart' show DeviceOrientation;
 import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
@@ -149,6 +150,10 @@ class _ClockinClockoutScreenState extends State<ClockinClockoutScreen>
       );
 
       await cameraController?.initialize();
+      // Plugin otherwise follows the accelerometer, so a tilted/flat phone rotates preview and photo.
+      await cameraController?.lockCaptureOrientation(
+        DeviceOrientation.portraitUp,
+      );
       isLoading = false;
       if (mounted) setState(() {});
     } else {

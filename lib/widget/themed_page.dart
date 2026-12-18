@@ -12,6 +12,7 @@ class ThemedPage extends StatelessWidget {
     this.backIcon = Icons.arrow_back,
     this.backTooltip = 'Back',
     this.actions = const [],
+    this.floatingActionButton,
   });
 
   final String title;
@@ -21,11 +22,13 @@ class ThemedPage extends StatelessWidget {
   final IconData backIcon;
   final String backTooltip;
   final List<Widget> actions;
+  final Widget? floatingActionButton;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8FA),
+      floatingActionButton: floatingActionButton,
       body: Stack(
         children: [
           Positioned(

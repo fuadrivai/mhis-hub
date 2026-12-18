@@ -99,6 +99,14 @@ class RouteNavigation {
               ),
               GoRoute(
                 parentNavigatorKey: _nav.navKey,
+                path: 'service-desk',
+                name: 'service-desk',
+                pageBuilder: (context, state) => const NoTransitionPage(
+                  child: ServiceDeskScreen(),
+                ),
+              ),
+              GoRoute(
+                parentNavigatorKey: _nav.navKey,
                 path: 'school-calendar',
                 name: "school-calendar",
                 pageBuilder: (context, state) {

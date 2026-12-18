@@ -36,9 +36,9 @@ class Menu {
       seed: 606,
     ),
     GridMenuItem(
-      title: 'Contact',
-      icon: FontAwesomeIcons.addressBook,
-      routeCandidates: ['employee-contact'],
+      title: 'Service Desk',
+      icon: FontAwesomeIcons.headset,
+      routeCandidates: ['service-desk'],
       seed: 707,
     ),
     GridMenuItem(
@@ -85,6 +85,12 @@ class Menu {
       icon: FontAwesomeIcons.users,
       routeCandidates: ['visitor'],
       seed: 606,
+    ),
+    GridMenuItem(
+      title: 'Service Desk',
+      icon: FontAwesomeIcons.headset,
+      routeCandidates: ['service-desk'],
+      seed: 707,
     ),
     GridMenuItem(
       title: 'KPI Score',
